@@ -2,7 +2,7 @@
 SIM ?= icarus
 TOPLEVEL_LANG ?= verilog
 
-IPSP_SRC = macros/ipsp_serial/rtl/ipsp_serial.v
+IPSP_SRC = src/macros/ipsp_serial/rtl/ipsp_serial.v
 
 VERILOG_SOURCES += $(PWD)/$(IPSP_SRC)
 VERILOG_SOURCES += $(PWD)/src/project.v

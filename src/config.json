@@ -19,9 +19,6 @@
 
   "//14": "VERILOG_FILES - List all source files for your design, relative to",
   "//15": "the project root. Add additional entries for multi-file designs.",
-  "VERILOG_FILES": [
-    "dir::src/project.v"
-  ],
 
   "//16": "----------------------------------------------------------------",
   "//17": "COMMON TUNING KNOBS (edit only if needed)",
@@ -63,7 +60,6 @@
   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 70,
   "DESIGN_REPAIR_BUFFER_INPUT_PORTS": false,
 
-  "FP_DEF_TEMPLATE": "dir::tt_block_1x1_pg.def",
 
   "FP_PDN_HORIZONTAL_LAYER": "met3",
   "//28": "----------------------------------------------------------------",
