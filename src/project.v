@@ -43,24 +43,24 @@ module tt_um_mouadasm_tinytapeout_project (
         else if (en) phase <= phase + 3'd1;
     end
 
-        // holding registers: operands for the next step, collected one byte per cycle
-        //
-        // Example: host sends 2, 0, 5 (step k) then 0, 1, 0 (step k+1) on ui_in.
-        // Only one register loads per cycle, chosen by phase; the rest hold.
-        //
-        //   phase        | ui_in | hold_a[7:0] | hold_a[15:8] | hold_b
-        //   -------------+-------+-------------+--------------+-------
-        //   0            |   2   |     2       |      0       |   0
-        //   1            |   0   |     2       |      0       |   0
-        //   2            |   5   |     2       |      0       |   5
-        //   3-7          |   -   |     2       |      0       |   5   (hold)
-        //   0 (next step)|   0   |     0       |      0       |   5
-        //   1            |   1   |     0       |      1       |   5
-        //   2            |   0   |     0       |      1       |   0
-        //
-        // At the second phase 0 the IPSPs read the OLD values (2, 0, 5) on the same
-        // clock edge that hold_a[7:0] is overwritten (non-blocking <=), so each
-        // step uses the operands collected during the step before.
+    // holding registers: operands for the next step, collected one byte per cycle
+    //
+    // Example: host sends 2, 0, 5 (step k) then 0, 1, 0 (step k+1) on ui_in.
+    // Only one register loads per cycle, chosen by phase; the rest hold.
+    //
+    //   phase        | ui_in | hold_a[7:0] | hold_a[15:8] | hold_b
+    //   -------------+-------+-------------+--------------+-------
+    //   0            |   2   |     2       |      0       |   0
+    //   1            |   0   |     2       |      0       |   0
+    //   2            |   5   |     2       |      0       |   5
+    //   3-7          |   -   |     2       |      0       |   5   (hold)
+    //   0 (next step)|   0   |     0       |      0       |   5
+    //   1            |   1   |     0       |      1       |   5
+    //   2            |   0   |     0       |      1       |   0
+    //
+    // At the second phase 0 the IPSPs read the OLD values (2, 0, 5) on the same
+    // clock edge that hold_a[7:0] is overwritten (non-blocking <=), so each
+    // step uses the operands collected during the step before.
     reg [num_cells*operand_width-1:0] hold_a;
     reg [operand_width-1:0] hold_b;
     integer k;
@@ -81,14 +81,14 @@ module tt_um_mouadasm_tinytapeout_project (
     //
     //   y <------- [ IPSP0 ] <-- c_link -- [ IPSP1 ] <-- 0 (sums start at 0)
     //
-    // b_link   :  IPSP0 b_out -> IPSP1 b_in
-    // c_link   :    IPSP1 c_out -> IPSP0 c_in
-    // y        :  IPSP0 c_out -> y_hold
-    // b_unused : 8-bit  b out of the last IPSP, no neighbour to pass it to
+    // b_link   : IPSP0 b_out -> IPSP1 b_in
+    // c_link   : IPSP1 c_out -> IPSP0 c_in
+    // y        : IPSP0 c_out -> y_hold
+    // b_unused : no neighbour to pass it to
     wire signed [accumulator_width-1:0] y;
     wire signed [accumulator_width-1:0] c_link;
-    wire signed [operand_width-1:0] b_link;
-    wire signed [operand_width-1:0] b_unused;
+    wire signed [operand_width-1:0]     b_link;
+    wire signed [operand_width-1:0]     b_unused;
 
     ipsp_serial u_ipsp0 (
         .clk   (clk),
@@ -115,11 +115,8 @@ module tt_um_mouadasm_tinytapeout_project (
     // capture the finished result on the load cycle (phase 0) before the IPSPs overwrite it
     reg [accumulator_width-1:0] y_hold;
     always @(posedge clk) begin
-        if (!rst_n) begin
-            y_hold <= {accumulator_width{1'b0}};
-        end else if (en && (phase == 3'd0)) begin
-            y_hold <= y;
-        end
+        if (!rst_n)                   y_hold <= {accumulator_width{1'b0}};
+        else if (en && phase == 3'd0) y_hold <= y;
     end
 
     // send the result one byte per cycle (18 bits through 8 output pins)
@@ -142,8 +139,8 @@ module tt_um_mouadasm_tinytapeout_project (
     // unused inputs
     // Why the bidirectional (uio) pins aren't used for more input data.
     // each step needs num_cells + 1 bytes in (3 here: two a's and one b), which
-    // ui_in delivers in 3 of the 8 cycles. The pins then sit idle for 5. The
-    // bit-serial multiply needs all 8 cycles (one bit of b per cycle) so even
+    // ui_in delivers in 3 of the 8 cycles; the pins then sit idle for 5. The
+    // bit-serial multiply needs all 8 cycles (one bit of b per cycle), so even
     // loading everything in 1 cycle would not shorten the step. The bottleneck
     // is the computation, not the number of pins.
     wire _unused = &{uio_in[7:5], uio_in[3:0], b_unused, 1'b0};
