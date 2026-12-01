@@ -190,7 +190,7 @@ module tb_ipsp_serial;
         $display("------------------------------------------");
         $display("W = %0d: %0d tests, %0d errors", operand_width, tests, errors);
         if (errors == 0) begin
-            $display("ALL TESTS PASSED");
+            $display("All tests have successfully passed");
         end
         $finish;
     end
