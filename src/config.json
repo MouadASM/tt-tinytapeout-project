@@ -44,10 +44,6 @@
   "//27": "first: https://tinytapeout.com/faq/#how-can-i-map-an-additional-external-clock-to-one-of-the-gpios",
   "CLOCK_PORT": "clk",
 
-  "//64": "----------------------------------------------------------------",
-  "//65": "SETTINGS CARRIED OVER FROM THE CLEAN FLAT RUN (Entry 20)",
-  "//66": "Kept identical so the flat and macro versions are a fair comparison.",
-  "//67": "----------------------------------------------------------------",
 
   "RT_MAX_LAYER": "met4",
   "CTS_ROOT_BUFFER": "sky130_fd_sc_hd__clkbuf_4",
