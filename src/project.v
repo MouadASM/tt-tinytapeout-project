@@ -32,7 +32,7 @@ module tt_um_mouadasm_systolic (
     reg pause_r;
     always @(posedge clk) begin
         if (!rst_n) pause_r <= 1'b0;
-        else        pause_r <= uio_in[4];
+        else  pause_r <= uio_in[4];
     end
     wire en = ena & ~pause_r;
 
@@ -87,8 +87,8 @@ module tt_um_mouadasm_systolic (
     // b_unused : no neighbour to pass it to
     wire signed [accumulator_width-1:0] y;
     wire signed [accumulator_width-1:0] c_link;
-    wire signed [operand_width-1:0]     b_link;
-    wire signed [operand_width-1:0]     b_unused;
+    wire signed [operand_width-1:0] b_link;
+    wire signed [operand_width-1:0] b_unused;
 
     ipsp_serial u_ipsp0 (
         .clk   (clk),
@@ -115,7 +115,7 @@ module tt_um_mouadasm_systolic (
     // capture the finished result on the load cycle (phase 0) before the IPSPs overwrite it
     reg [accumulator_width-1:0] y_hold;
     always @(posedge clk) begin
-        if (!rst_n)                   y_hold <= {accumulator_width{1'b0}};
+        if (!rst_n)  y_hold <= {accumulator_width{1'b0}};
         else if (en && phase == 3'd0) y_hold <= y;
     end
 
