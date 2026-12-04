@@ -1,5 +1,5 @@
 /*
-    ipsp_serial_cg.v (module name stays ipsp_serial)
+    ipsp_serial.v (module name stays ipsp_serial)
     Inner Product Step Processor (IPSP) with a shift-and-add multiplier.
 */
 `default_nettype none
